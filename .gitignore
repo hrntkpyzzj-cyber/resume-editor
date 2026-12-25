@@ -1,0 +1,20 @@
+# 依赖与本地环境
+node_modules/
+dist/
+
+# WorkBuddy 内部数据与会话文件
+.workbuddy/
+*.genie
+*.miora
+
+# 二进制图片以 .b64 文本保存，克隆后运行 python scripts/restore-assets.py 还原
+*.png
+*.jpg
+*.jpeg
+
+# 文档配图随仓库一起发布
+!docs/images/*.png
+
+# 系统文件
+Thumbs.db
+.DS_Store

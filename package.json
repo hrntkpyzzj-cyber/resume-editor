@@ -1,0 +1,10 @@
+{
+  "name": "resume-editor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "可定制简历编辑器，支持截图识别与模板临摹",
+  "scripts": {
+    "start": "node server.js --open",
+    "serve": "node server.js"
+  }
+}

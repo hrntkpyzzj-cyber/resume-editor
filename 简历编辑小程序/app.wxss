@@ -1,0 +1,112 @@
+page {
+  min-height: 100%;
+  background: #f4f6f9;
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+  font-size: 28rpx;
+}
+
+view, text, input, textarea, image, button {
+  box-sizing: border-box;
+}
+
+button {
+  border-radius: 14rpx;
+  font-size: 28rpx;
+  line-height: 1.4;
+  padding: 0;
+}
+
+button::after {
+  border: none;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin: 20rpx 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(26, 58, 92, 0.05);
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a3a5c;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.card-title-bar {
+  width: 6rpx;
+  height: 30rpx;
+  border-radius: 3rpx;
+  background: #1a3a5c;
+  margin-right: 14rpx;
+}
+
+.field {
+  margin-bottom: 20rpx;
+}
+
+.field-label {
+  display: block;
+  font-size: 24rpx;
+  color: #6b7280;
+  margin-bottom: 10rpx;
+}
+
+.field-input,
+.field-textarea {
+  width: 100%;
+  background: #f7f9fc;
+  border: 2rpx solid #e6ebf2;
+  border-radius: 12rpx;
+  padding: 18rpx 20rpx;
+  font-size: 28rpx;
+  color: #1f2937;
+}
+
+.field-textarea {
+  min-height: 120rpx;
+  line-height: 1.6;
+}
+
+.field-row {
+  display: flex;
+}
+
+.field-row .field {
+  flex: 1;
+  min-width: 0;
+}
+
+.field-row .field + .field {
+  margin-left: 16rpx;
+}
+
+.mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56rpx;
+  padding: 0 24rpx;
+  border-radius: 12rpx;
+  background: #eef3fa;
+  color: #1a3a5c;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.mini-btn.danger {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.fee-note {
+  font-size: 20rpx;
+  color: #9ca3af;
+  text-align: center;
+  line-height: 1.5;
+}

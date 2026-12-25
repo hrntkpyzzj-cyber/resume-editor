@@ -1,0 +1,146 @@
+<view class="page">
+  <view class="toolbar">
+    <view class="tool-row">
+      <text class="tool-title">简历预览</text>
+      <view class="mini-btn" bindtap="goBack">继续编辑</view>
+    </view>
+    <scroll-view class="preset-tabs" scroll-x enhanced show-scrollbar="{{false}}">
+      <view
+        wx:for="{{presets}}"
+        wx:key="key"
+        class="preset-tab {{resume.preset === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="switchPreset"
+      >{{item.name}}</view>
+    </scroll-view>
+  </view>
+
+  <view class="sheet {{resume.preset === 'leftNavy' ? 'layout-left' : ''}}">
+    <view class="side" wx:if="{{resume.preset === 'leftNavy'}}">
+      <image class="side-photo" src="{{resume.photo}}" mode="aspectFill" />
+      <text class="side-name">{{resume.name}}</text>
+      <text class="side-target">{{resume.jobTarget}}</text>
+      <view class="side-block">
+        <text class="side-label">联系方式</text>
+        <text class="side-line">电话：{{resume.phone}}</text>
+        <text class="side-line">邮箱：{{resume.email}}</text>
+        <text class="side-line">期望城市：{{resume.city}}</text>
+      </view>
+      <view class="side-block">
+        <text class="side-label">基本信息</text>
+        <text class="side-line">年龄：{{resume.age}}　性别：{{resume.gender}}</text>
+        <text class="side-line">民族：{{resume.nation}}</text>
+        <text class="side-line">籍贯：{{resume.origin}}</text>
+        <text class="side-line">政治面貌：{{resume.politics}}</text>
+        <text class="side-line">求职状态：{{resume.status}}</text>
+      </view>
+      <view class="side-block" wx:if="{{resume.skills.length > 0}}">
+        <text class="side-label">专业技能</text>
+        <text class="side-line" wx:for="{{resume.skills}}" wx:key="index">· {{item.text}}</text>
+      </view>
+    </view>
+
+    <view class="sheet-right">
+      <view class="banner" wx:if="{{resume.preset === 'topBanner'}}">
+        <image class="banner-photo" src="{{resume.photo}}" mode="aspectFill" />
+        <view class="banner-info">
+          <text class="banner-name">{{resume.name}}</text>
+          <text class="banner-line">求职岗位：{{resume.jobTarget}}</text>
+          <text class="banner-line">电话：{{resume.phone}}　邮箱：{{resume.email}}</text>
+          <text class="banner-line">期望城市：{{resume.city}}　{{resume.status}}</text>
+          <text class="banner-line">{{resume.age}}岁　{{resume.gender}}　{{resume.nation}}　{{resume.origin}}　{{resume.politics}}</text>
+        </view>
+      </view>
+
+      <view class="arc" wx:elif="{{resume.preset === 'arcHeader'}}">
+        <view class="arc-content">
+          <text class="arc-name">{{resume.name}}</text>
+          <text class="arc-line">求职岗位：{{resume.jobTarget}}</text>
+          <text class="arc-line">电话：{{resume.phone}}　邮箱：{{resume.email}}</text>
+          <text class="arc-line">期望城市：{{resume.city}}　{{resume.status}}</text>
+          <text class="arc-line">{{resume.age}}岁　{{resume.gender}}　{{resume.nation}}　{{resume.origin}}　{{resume.politics}}</text>
+        </view>
+        <image class="arc-photo" src="{{resume.photo}}" mode="aspectFit" />
+      </view>
+
+      <view class="body">
+        <view class="sec" wx:if="{{resume.preset !== 'leftNavy'}}">
+          <text class="sec-title">基本信息</text>
+          <text class="sec-line">教育背景：{{resume.education[0].school}}　{{resume.education[0].degree}}　{{resume.education[0].major}}　{{resume.education[0].period}}</text>
+        </view>
+
+        <view class="sec" wx:if="{{resume.education.length > 0}}">
+          <text class="sec-title">教育经历</text>
+          <view class="sec-entry" wx:for="{{resume.education}}" wx:key="index">
+            <view class="sec-entry-head">
+              <text class="sec-org">{{item.school}}　{{item.degree}}　{{item.major}}</text>
+              <text class="sec-period">{{item.period}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="sec" wx:if="{{resume.works.length > 0}}">
+          <text class="sec-title">工作经历</text>
+          <view class="sec-entry" wx:for="{{resume.works}}" wx:key="index">
+            <view class="sec-entry-head">
+              <text class="sec-org">{{item.org}}　{{item.role}}</text>
+              <text class="sec-period">{{item.period}}</text>
+            </view>
+            <text class="sec-line" wx:for="{{item.bullets}}" wx:for-item="bullet" wx:key="index">· {{bullet.text}}</text>
+          </view>
+        </view>
+
+        <view class="sec" wx:if="{{resume.projects.length > 0}}">
+          <text class="sec-title">项目 / 研究经历</text>
+          <view class="sec-entry" wx:for="{{resume.projects}}" wx:key="index">
+            <view class="sec-entry-head">
+              <text class="sec-org">{{item.title}}</text>
+              <text class="sec-period">{{item.period}}</text>
+            </view>
+            <text class="sec-line" wx:for="{{item.bullets}}" wx:for-item="bullet" wx:key="index">· {{bullet.text}}</text>
+          </view>
+        </view>
+
+        <view class="sec" wx:if="{{resume.awards.length > 0}}">
+          <text class="sec-title">获奖荣誉</text>
+          <text class="sec-line" wx:for="{{resume.awards}}" wx:key="index">· {{item.text}}</text>
+        </view>
+
+        <view class="sec" wx:if="{{resume.preset !== 'leftNavy' && resume.skills.length > 0}}">
+          <text class="sec-title">专业技能</text>
+          <text class="sec-line" wx:for="{{resume.skills}}" wx:key="index">· {{item.text}}</text>
+        </view>
+
+        <view class="sec" wx:if="{{resume.evaluation.length > 0}}">
+          <text class="sec-title">个人评价</text>
+          <text class="sec-line" wx:for="{{resume.evaluation}}" wx:key="index">· {{item.text}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-placeholder"></view>
+</view>
+
+<view class="bottom-bar">
+  <text class="fee-note">* 导出按次收费，3 元/次（高清 PNG + A4 PDF）</text>
+  <button class="btn-primary" bindtap="openFeeModal">导出高清简历 · ¥3/次</button>
+</view>
+
+<view class="modal-mask" wx:if="{{showFeeModal}}" bindtap="closeFeeModal">
+  <view class="modal" catchtap="noop">
+    <view class="modal-price">¥{{priceYuan}}.00</view>
+    <text class="modal-title">导出高清简历</text>
+    <text class="modal-sub">按次收费 · 3 元 / 次</text>
+    <view class="modal-benefits">
+      <text>· 生成 2382 × 3369 高清 PNG 简历图</text>
+      <text>· 同步生成可直接打印的 A4 PDF</text>
+      <text>· 按当前所选版式与照片导出，可保存至相册</text>
+    </view>
+    <text class="modal-fine">预览与编辑全程免费；每次点击导出均单独计费，不设订阅。</text>
+    <text class="modal-fine">正式启用收款需开通微信虚拟支付，且仅支持微信登录下单（支付签名需要微信用户态）。当前为本地演示版，暂不扣款。</text>
+    <view class="modal-actions">
+      <button class="btn-secondary" bindtap="closeFeeModal">我知道了</button>
+    </view>
+  </view>
+</view>
